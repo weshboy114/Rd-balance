@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>#m{height:75vh}#h{padding:10px;font:16px system-ui;background:#111;color:#fff}</style></head>
+<body><div id="h">waiting…</div><div id="m"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const BOT="TOKEN", map=L.map('m').setView([36.7378,-119.7871],13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+let dot=L.circleMarker([0,0],{radius:10,color:'#f33',fillColor:'#f33',fillOpacity:1}).addTo(map);
+let me=null; navigator.geolocation.watchPosition(p=>{me=p.coords;
+ if(dot.getLatLng().lat){const d=me&&Math.round(map.distance([me.latitude,me.longitude],dot.getLatLng()));
+ document.getElementById('h').textContent=d+' m away';}},null,{enableHighAccuracy:true});
+setInterval(async()=>{const r=await(await fetch(`https://api.telegram.org/bot${BOT}/getUpdates`)).json();
+ const loc=(r.result||[]).filter(m=>m.message&&m.message.location).pop();
+ if(loc){const L=[loc.message.location.latitude,loc.message.location.longitude];
+  dot.setLatLng(L); map.setView(L,17);}},5000);
+</script></body></html>

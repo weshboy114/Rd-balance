@@ -1,0 +1,12 @@
+{
+  "name": "rd-balance",
+  "version": "1.0.0",
+  "description": "RD-Balance server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
